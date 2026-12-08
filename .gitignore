@@ -70,6 +70,7 @@ logs/
 /temp_*.py
 /scratch_*.py
 /check_*.py
+/_probe_*.py
 /try_*.py
 /test_*.py
 /*_test.py
@@ -77,8 +78,8 @@ logs/
 /*.bak
 /.t*.py
 
-# Script dong bo sang repo Kei (local only)
-/sync_to_kei.py
-
 # Thu muc tam (asset Kei, download...)
 _tmp/
+
+# Hướng dẫn cho agent (local only, không commit)
+AGENTS.md
