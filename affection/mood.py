@@ -53,6 +53,7 @@ _last_temp: float | None = None
 _last_tick: float = time.monotonic()
 _last_message_time: float = 0.0     # monotonic timestamp of the last user interaction
 _is_sleeping: bool = False
+_sleep_forced: bool = False
 _wake_time: float = -9999.0         # monotonic timestamp of last wake-up
 _msg_times: deque = deque()         # epoch seconds of recent user messages (fatigue / activity)
 
@@ -87,6 +88,11 @@ def _relax(x: float, target: float, halflife: float, dt: float) -> float:
 
 def _local_dt(now: float) -> datetime:
     return datetime.fromtimestamp(now, _TZ) if _TZ else datetime.fromtimestamp(now)
+
+
+def _is_night(now: float) -> bool:
+    h = _local_dt(now).hour
+    return h >= C.SLEEP_NIGHT_START_HOUR or h < C.SLEEP_NIGHT_END_HOUR
 
 
 def _special_leak(uid: int | None) -> float:
@@ -547,21 +553,23 @@ def is_sleeping() -> bool:
 
 def request_sleep() -> bool:
     """Model asked her to sleep: backdate the idle clock so tick_loop keeps the state."""
-    global _last_message_time, _is_sleeping
+    global _last_message_time, _is_sleeping, _sleep_forced
     if _is_sleeping:
         return False
     _is_sleeping = True
+    _sleep_forced = True
     _last_message_time = time.monotonic() - C.SLEEP_AFTER
     return True
 
 
 def _touch(count_activity: bool):
-    global _last_message_time, _is_sleeping, _wake_time
+    global _last_message_time, _is_sleeping, _wake_time, _sleep_forced
     now = time.monotonic()
     if _is_sleeping:
         _wake_time = now
     _last_message_time = now
     _is_sleeping = False
+    _sleep_forced = False
     if count_activity:
         t = time.time()
         _msg_times.append(t)
@@ -786,7 +794,10 @@ async def tick_loop():
             now_m = time.monotonic()
             dt = min(600.0, max(0.1, now_m - _last_tick))
             _last_tick = now_m
-            _is_sleeping = (now_m - _last_message_time) >= C.SLEEP_AFTER
+            idle_sleep = (now_m - _last_message_time) >= C.AUTO_SLEEP_IDLE_SECONDS
+            if C.AUTO_SLEEP_ONLY_AT_NIGHT and not _is_night(time.time()):
+                idle_sleep = False
+            _is_sleeping = _sleep_forced or idle_sleep
             if _tick_counter % C.TEMP_READ_EVERY_N == 0:
                 _last_temp = await asyncio.get_running_loop().run_in_executor(None, _read_temp)
             now = time.time()

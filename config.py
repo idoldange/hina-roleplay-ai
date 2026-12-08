@@ -234,6 +234,10 @@ TEMP_READ_EVERY_N = AFFECTION_TEMP_READ_EVERY_N
 
 # Idle / sleep thresholds (seconds)
 SLEEP_AFTER = AFFECTION_SLEEP_AFTER
+AUTO_SLEEP_IDLE_SECONDS = AFFECTION_SLEEP_AFTER
+AUTO_SLEEP_ONLY_AT_NIGHT = False
+SLEEP_NIGHT_START_HOUR = 23
+SLEEP_NIGHT_END_HOUR = 6
 WAKE_DISPLAY_WINDOW = AFFECTION_WAKE_DISPLAY_WINDOW
 
 # CPU temperature thresholds (aliases to the legacy AFFECTION_* values)
@@ -402,6 +406,14 @@ SPEEDRUN_BOND_START = 60.0
 SPEEDRUN_LUST_BONUS = 4
 SPEEDRUN_BOND_MULT = 2.5
 SPEEDRUN_NSFW_BOND_THRESHOLD = 50.0
+
+# ── Bật/tắt hiển thị NSFW (chỉ ẩn hiển thị, không tắt logic AI) ──
+# Mặc định (None) = BẬT. Giá trị "0" = TẮT.
+NSFW_MASTER_SETTING_KEY = "nsfw_master"           # master: tắt -> ẩn mọi mục NSFW bên dưới
+SHOW_LUST_LEVEL_SETTING_KEY = "show_lust_level"   # dòng "🔥 Lust nền lvX/5"
+LUST_BAR_SETTING_KEY = "lust_bar"                 # thanh "💦 Độ dâm"
+SHOW_AROUSAL_SETTING_KEY = "show_arousal"         # dòng "💗 Độ nứng / arousal"
+SHOW_NSFW_FOOTER_SETTING_KEY = "show_nsfw_footer" # Lust/Arousal trong footer mỗi reply
 
 # ── Lust (persistent level) + Arousal (transient) ──
 # Lust = tính cách dâm LÂU DÀI, lưu DB theo cấp độ 0..LUST_MAX_LEVEL, mặc định KHÔNG decay.
