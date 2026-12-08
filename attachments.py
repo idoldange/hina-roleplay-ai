@@ -176,7 +176,18 @@ async def process_attachments(
                 text = raw.decode("utf-8", errors="replace")
                 if len(text) > config.MAX_TEXT_FILE_CHARS:
                     text = text[:config.MAX_TEXT_FILE_CHARS] + "\n...[đã cắt bớt do quá dài]..."
-                extra_text_parts.append(f"[Nội dung file '{att.filename}']:\n{text}")
+                safe_name = (
+                    str(att.filename or "file.txt")
+                    .replace(chr(96), "")
+                    .replace(chr(13), " ")
+                    .replace(chr(10), " ")
+                    .strip()
+                    or "file.txt"
+                )
+                fence = chr(96) * 3
+                while fence in text:
+                    fence += chr(96)
+                extra_text_parts.append(fence + safe_name + chr(10) + text + chr(10) + fence)
             except Exception as e:
                 logger.exception("Lỗi đọc file văn bản đính kèm '%s'", att.filename)
                 extra_text_parts.append(f"[Lỗi đọc file '{att.filename}': {e}]")
