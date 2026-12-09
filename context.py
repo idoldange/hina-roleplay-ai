@@ -15,6 +15,7 @@ from client import bot, db
 from personalization import project_personalization_guide
 from prompts import get_hoshino_system_prompt
 from affection import affection
+from ba_students import is_ba_student
 from logger import logger
 
 
@@ -233,6 +234,7 @@ async def build_messages_from_channel(
 
     user_memory = await db.get_memory(current_author.id)
     user_identity = await db.get_identity(current_author.id)
+    student_by_name = is_ba_student(current_author.display_name) and not getattr(current_author, "bot", False)
     daily_rows = await db.get_daily_summary_context(current_author.id, keep_latest=3)
     daily_summary = "\n".join(
         projected for row in daily_rows
@@ -253,6 +255,12 @@ async def build_messages_from_channel(
         dynamic_parts.append(
             f"[Identity của {current_author.display_name} (do người dùng tự cung cấp)]:\n"
             f"{user_identity}"
+        )
+    if student_by_name:
+        dynamic_parts.append(
+            f"[Xưng hô] {current_author.display_name} là học sinh Blue Archive, KHÔNG phải Sensei. "
+            "Gọi bằng tên hoặc em/cậu/bạn; có thể xưng chị với đàn em; KHÔNG gọi Sensei/thầy. "
+            "Nếu Memory có 'Sensei nickname', bỏ qua."
         )
     if daily_summary:
         dynamic_parts.append(
@@ -305,11 +313,11 @@ async def build_messages_from_channel(
     dynamic_parts.append("[Nhắc cuối] Trả lời luôn, không suy nghĩ lan man, không nháp nhiều phương án.")
     student_markers = ("học sinh", "hoc sinh", "sinh viên", "sinh vien", "đàn em", "dan em")
     student_text = ((user_memory or "") + " " + (user_identity or "")).lower()
-    if not any(marker in student_text for marker in student_markers):
+    if not student_by_name and not any(marker in student_text for marker in student_markers):
         action_note = _action_direction_block(current_user_text, "Hoshino")
         if action_note:
             dynamic_parts.append(action_note)
-    if not user_identity and not user_memory and not getattr(current_author, "bot", False):
+    if not student_by_name and not user_identity and not user_memory and not getattr(current_author, "bot", False):
         dynamic_parts.append(
             "[Xưng hô] Chưa có căn cứ giới tính của người đang nhắn: mặc định gọi \"Sensei\" và xưng \"em\"; "
             "CẤM mặc định \"anh\"/\"chị\". Nếu họ nói rõ là học sinh/đàn em thì đổi sang gọi tên/cậu/bạn."
