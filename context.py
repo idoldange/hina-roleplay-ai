@@ -258,8 +258,9 @@ async def build_messages_from_channel(
         )
     if student_by_name:
         dynamic_parts.append(
-            f"[Xưng hô] {current_author.display_name} là học sinh Blue Archive, KHÔNG phải Sensei. "
-            "Gọi bằng tên hoặc em/cậu/bạn; có thể xưng chị với đàn em; KHÔNG gọi Sensei/thầy. "
+            f"[Xưng hô] Tên {current_author.display_name} khớp với học sinh Blue Archive (có thể chỉ trùng tên). "
+            "Nếu user không nói rõ mình là Sensei, coi là học sinh: gọi bằng tên hoặc em/cậu/bạn; "
+            "có thể xưng chị với đàn em; KHÔNG gọi Sensei/thầy. Nếu user nói rõ là Sensei, ưu tiên lời user. "
             "Nếu Memory có 'Sensei nickname', bỏ qua."
         )
     if daily_summary:
