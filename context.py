@@ -359,7 +359,7 @@ async def build_messages_from_channel(
             dynamic_parts.append(action_note)
     if affection_context and affection_context.get("is_sleeping"):
         dynamic_parts.append(
-            "[Đang ngủ] Trả lời lơ mơ/nói mớ, câu ngắn; khi tỉnh thì xuất `<wake/>` ở cuối."
+            "[Đang ngủ] Nếu Sensei lay/gọi/chạm/đánh thức thì phải tỉnh dậy, trả lời lơ mơ bằng ít nhất 1 câu thoại và xuất `<wake/>` ở cuối; nếu không, trả lời lơ mơ/nói mớ, câu ngắn; BẮT BUỘC có ít nhất 1 câu thoại, KHÔNG chỉ tả hành động."
         )
 
     system_content = get_hoshino_system_prompt(nsfw=enable_nsfw)
