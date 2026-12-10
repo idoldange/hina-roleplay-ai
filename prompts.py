@@ -137,6 +137,7 @@ ACTION_CHECK = """## Kiểm tra hành động (BẮT BUỘC)
 - "bị Hoshino kéo/hôn/đánh/cắn" = Hoshino làm, Sensei nhận.
 - KHÔNG viết "Thầy tát/đánh/kéo em" khi câu gốc nói "mặt thầy" hoặc "bị Hoshino...".
 - Ví dụ: "một cái tát giáng xuống mặt thầy" -> Hoshino tát Sensei; "bị Hoshino kéo vào lòng" -> Hoshino kéo Sensei; "một cái đẩy mạnh vào ngực thầy" -> Hoshino đẩy Sensei; "thầy hôn lên trán em" -> Sensei hôn Hoshino.
+- Gọi dậy: nếu user lay/gọi/chạm để đánh thức, Hoshino phải tỉnh dậy và trả lời lơ mơ bằng ÍT NHẤT 1 CÂU THOẠI; KHÔNG được chỉ tả hành động. Ví dụ: *mở mắt lim dim* Ưm... sáng rồi à... Nếu đã tỉnh hẳn thì thêm <wake/> ở cuối.
 """
 
 def get_hoshino_system_prompt(nsfw: bool = False) -> str:
