@@ -34,6 +34,34 @@ def _consecutive_bot_streak(collected, current_author) -> int:
     return streak
 
 
+def _merge_assistant_content(previous, current):
+    """Gộp nhiều dòng bot gửi rời thành 1 assistant message, nối bằng newline,
+    tránh model thấy pattern nhiều assistant message liên tiếp rồi dừng sau 1 dòng."""
+    if isinstance(previous, str) and isinstance(current, str):
+        return previous.rstrip() + chr(10) + current.lstrip()
+
+    def as_parts(value):
+        if isinstance(value, str):
+            return [{"type": "text", "text": value}]
+        return [dict(part) for part in value]
+
+    prev_parts = as_parts(previous)
+    cur_parts = as_parts(current)
+    if (
+        prev_parts
+        and cur_parts
+        and prev_parts[-1].get("type") == "text"
+        and cur_parts[0].get("type") == "text"
+    ):
+        prev_parts[-1]["text"] = (
+            prev_parts[-1].get("text", "").rstrip()
+            + chr(10)
+            + cur_parts[0].get("text", "").lstrip()
+        )
+        cur_parts = cur_parts[1:]
+    return prev_parts + cur_parts
+
+
 _HIDDEN_COMMANDS = {"help", "model", "reasoning", "scene"}
 _HIDDEN_RESPONSE_PREFIXES = (
     "**Lệnh của Hoshino Bot**",
@@ -198,7 +226,7 @@ async def build_messages_from_channel(
         filtered.append(m)
 
     # Tin liên tiếp cùng người gửi được tính là 1 lượt hội thoại.
-    # Vẫn giữ nguyên từng message để model thấy đúng nhịp chat.
+    # Các dòng assistant liên tiếp sẽ được gộp thành 1 message khi dựng context.
     collected = []
     turn_count = 0
     last_author_id = None
@@ -408,6 +436,9 @@ async def build_messages_from_channel(
         else:
             content = text_content
 
+        if role == "assistant" and msgs and msgs[-1].get("role") == "assistant":
+            msgs[-1]["content"] = _merge_assistant_content(msgs[-1].get("content"), content)
+            continue
         msgs.append({"role": role, "content": content})
 
     text_part = f"{current_author.display_name}: {current_user_text}"
