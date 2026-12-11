@@ -321,12 +321,15 @@ async def build_messages_from_channel(
         if sensei_confirmed is True:
             dynamic_parts.append(
                 '[Xưng hô] User đã tự xác nhận là Sensei; gọi "Sensei"/"thầy", xưng "em". '
-                'KHÔNG gọi bằng tên trần, KHÔNG thay bằng "cậu"/"bạn".'
+                'KHÔNG gọi bằng tên trần, KHÔNG thay bằng "cậu"/"bạn". '
+                'Trong tin của Sensei, "em" là Hina; "thầy/Sensei" là người nhắn.'
             )
         else:
             dynamic_parts.append(
                 '[Xưng hô] Người đang nhắn là Sensei (mặc định, chưa có dấu hiệu là học sinh/đàn em); '
-                'gọi "Sensei"/"thầy", xưng "em". KHÔNG gọi bằng tên trần, KHÔNG thay bằng "cậu"/"bạn".'
+                'gọi "Sensei"/"thầy", xưng "em". KHÔNG gọi bằng tên trần, KHÔNG thay bằng "cậu"/"bạn". '
+                'Trong tin của Sensei, "em" là Hina; "thầy/Sensei" là người nhắn. '
+                'Nếu Sensei nói "em trông mệt/phờ phạc/không ổn", hiểu là HINA đang mệt, không phải Sensei.'
             )
     elif sensei_confirmed is False and not student_by_name:
         dynamic_parts.append(
@@ -520,6 +523,12 @@ async def build_messages_from_channel(
             "ưu tiên khi trả lời.]\n"
             + "\n\n".join(dynamic_parts)
             + f"\n\n{text_part}"
+        )
+    if is_sensei and not getattr(current_author, "bot", False):
+        text_part += (
+            "\n\n[Phân vai bắt buộc: Người gửi tin cuối là Sensei. \"em\" = Hina; \"thầy/Sensei\" = Sensei. "
+            "\"Em mệt quá\"/\"Em trông phờ phạc\" = HINA mệt, không phải Sensei. "
+            "\"Em thấy thầy mệt\" = Sensei mệt. KHÔNG đáp \"Thầy mệt sao?\" cho \"Em mệt quá\".]"
         )
     media_parts = []
     skipped = []
