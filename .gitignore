@@ -30,7 +30,7 @@ venv.bak/
 message_map.json
 webhook_store.json
 mcss_server_config.json
-hoshino-session.json
+hina-session.json
 /tests/
 
 # Models, Checkpoints & Large Data

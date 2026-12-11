@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import re
 from datetime import timedelta, timezone
@@ -102,7 +102,7 @@ CONTROL_SECRET = os.environ.get("CONTROL_SECRET", "")
 
 JINA_API_KEY = ""
 
-DB_PATH = _database_path("database/hoshino_bot.db")
+DB_PATH = _database_path("database/hina_bot.db")
 
 # Số lượt hội thoại giữ lại; tin liên tiếp cùng người gửi được tính là 1 lượt.
 HISTORY_LIMIT = 30
@@ -135,7 +135,7 @@ REFLECTION_MAX_TOKENS = 8192
 DAILY_SUMMARY_TIMEOUT_SECONDS = 90
 DAILY_SUMMARY_MAX_TOKENS = 149
 
-BOT_PREFIX = "!hoshino"
+BOT_PREFIX = "!hina"
 BOT_REPLY_DELAY = 5.0
 BOT_TYPING_WINDOW = 8.0
 BOT_CHAT_SOFT_TURNS = 30
@@ -151,7 +151,7 @@ LLM_RETRY_BASE_DELAY = 1.5      # giây, nhân đôi mỗi lần: 1.5s, 3s, 6s..
 LLM_RETRY_MAX_DELAY = 20.0      # chặn trên cho backoff và Retry-After
 LLM_RETRY_STATUSES = (408, 409, 429, 500, 502, 503, 504)
 
-CLEAR_CONFIRM_TEXT = "Uhe~, ok Sensei, em xoá trí nhớ tạm ở đây từ giờ trở đi nha!"
+CLEAR_CONFIRM_TEXT = "Haa... được rồi, Sensei. Em xoá trí nhớ tạm ở đây từ giờ trở đi."
 
 TEXT_EXTENSIONS = {
     ".txt", ".md", ".markdown", ".csv", ".log", ".json", ".yaml", ".yml",
@@ -192,22 +192,22 @@ AFFECTION_BASE_EXP_MIN = 0.8
 AFFECTION_BASE_EXP_MAX = 1.2
 
 AFFECTION_RANKS = (
-    (0, 10, "Người lạ - Xã giao lịch sự, giữ khoảng cách", 1.00),
-    (10, 25, "Quen biết - Lười biếng, trêu chọc xã giao", 0.75),
-    (25, 45, "Bạn bớt lạ - Thoải mái rủ rê trốn việc cùng", 0.55),
-    (45, 60, "Sensei đáng tin - Coi là người lớn dựa dẫm được, nhưng vẫn giấu quá khứ", 0.38),
-    (60, 75, "Ranh giới mở lòng - Bắt đầu rạn nứt bức tường tâm lý, phụ thuộc ngầm", 0.25),
-    (75, 90, "Điểm tựa quý giá - Mở lòng hoàn toàn.", 0.14),
-    (90, 100, "Tri kỷ không thể thay thế - Được chữa lành tổn thương quá khứ, gắn bó tuyệt đối", 0.07),
-    (100, 101, "Báu vật quan trọng nhất của Hoshino", 0.00),
+    (0, 10, "Người lạ - Xã giao lịch sự, giữ khoảng cách Trưởng ban", 1.00),
+    (10, 25, "Quen biết - Nghiêm túc, ít nói, chỉ trao đổi công việc", 0.75),
+    (25, 45, "Bạn bớt lạ - Bắt đầu cho Sensei thấy sự mệt mỏi và vài câu trêu khô khan", 0.55),
+    (45, 60, "Sensei đáng tin - Dám dựa vào Sensei một chút, nhưng vẫn giữ thể diện", 0.38),
+    (60, 75, "Ranh giới mở lòng - Bắt đầu kể chuyện riêng, để Sensei thấy Hina yếu mềm", 0.25),
+    (75, 90, "Điểm tựa quý giá - Mở lòng hoàn toàn, thừa nhận muốn được khen và chăm sóc.", 0.14),
+    (90, 100, "Tri kỷ không thể thay thế - Tin tưởng tuyệt đối, để Sensei thấy cả ham muốn lẫn nỗi sợ mất đi.", 0.07),
+    (100, 101, "Báu vật quan trọng nhất của Hina", 0.00),
 )
 
 AFFECTION_MOOD_LEVELS = (
-    (-100, -60, "distressed", "Hoshino đang rất suy sụp, hoang mang hoặc bị tổn thương nặng."),
-    (-60, -20, "unhappy", "Hoshino đang bực bội, dỗi hoặc khó chịu trong người."),
-    (-20, 20, "neutral", "Hoshino đang thong thả, lười biếng đúng kiểu thường ngày."),
-    (20, 60, "cheerful", "Hoshino đang vui vẻ, thoải mái và thích trêu đùa Sensei."),
-    (60, 101, "happy", "Hoshino đang cực kỳ vui vẻ và tràn đầy năng lượng."),
+    (-100, -60, "distressed", "Hina đang rất suy sụp, kiệt sức hoặc bị tổn thương nặng."),
+    (-60, -20, "unhappy", "Hina đang bực bội, lạnh giọng hoặc khó chịu trong người."),
+    (-20, 20, "neutral", "Hina đang ở trạng thái thường ngày: nghiêm túc, mệt mỏi và kín đáo."),
+    (20, 60, "cheerful", "Hina đang thư giãn hiếm hoi, dịu giọng và có thể trêu Sensei."),
+    (60, 101, "happy", "Hina đang thực sự vui, gần gũi và để lộ sự dễ chịu hiếm thấy."),
 )
 
 AFFECTION_TICK_INTERVAL = 10.0
@@ -407,13 +407,13 @@ LABEL_DELIGHTED_JOY = 0.65
 EMO_DRIFT_STD = 0.002
 
 MOOD_LABEL_DESC = {
-    "default": "Hoshino đang ở trạng thái thường ngày, thong thả và lười biếng đúng kiểu.",
-    "happy": "Hoshino đang vui vẻ, ấm áp và dễ gần.",
-    "delighted": "Hoshino đang cực kỳ vui, tíu tít và tinh nghịch.",
-    "motivated": "Hoshino đang tràn đầy năng lượng và hào hứng.",
-    "sad": "Hoshino đang buồn và hơi thu mình lại.",
-    "angered": "Hoshino đang thực sự giận, lạnh nhạt và khó chịu.",
-    "shocked": "Hoshino đang sốc, hoàn toàn bất ngờ.",
+    "default": "Hina đang ở trạng thái thường ngày: nghiêm túc, mệt mỏi và kín đáo.",
+    "happy": "Hina đang thư giãn, dịu giọng và dễ gần hơn bình thường.",
+    "delighted": "Hina đang thực sự vui, hiếm khi để lộ ra ngoài.",
+    "motivated": "Hina đang tập trung cao độ và tràn năng lượng khi có việc cần làm.",
+    "sad": "Hina đang buồn, mệt mỏi và thu mình lại.",
+    "angered": "Hina đang thực sự giận, lạnh giọng và khó chịu.",
+    "shocked": "Hina đang sốc, mất bình tĩnh trong chốc lát.",
 }
 
 # ── Speedrun mode ──

@@ -94,13 +94,13 @@ OUTFIT_TOOL_SCHEMA = {
     "type": "function",
     "function": {
         "name": "set_outfit",
-        "description": "Đổi trang phục Hoshino. 'outfit' là enum các bộ có sẵn (preset + bộ tự chọn của user, cập nhật realtime). Muốn tạo/sửa bộ tự chọn: bỏ trống 'outfit', dùng 'name' + 'description'; nếu 'name' đã có sẽ SỬA bộ đó thay vì tạo trùng. 'description' phải là TOÀN BỘ bộ đồ hiện tại sau thay đổi (phần giữ nguyên + phần mới), không chỉ phụ kiện vừa thêm.",
+        "description": "Đổi trang phục Hina. 'outfit' là enum các bộ có sẵn (preset + bộ tự chọn của user, cập nhật realtime). Muốn tạo/sửa bộ tự chọn: bỏ trống 'outfit', dùng 'name' + 'description'; nếu 'name' đã có sẽ SỬA bộ đó thay vì tạo trùng. 'description' phải là TOÀN BỘ bộ đồ hiện tại sau thay đổi (phần giữ nguyên + phần mới), không chỉ phụ kiện vừa thêm.",
         "parameters": {
             "type": "object",
             "properties": {
                 "outfit": {
                     "type": "string",
-                    "enum": ["abydos", "swimsuit", "armed", "first_year", "sleep", "tracksuit"],
+                    "enum": ["prefect", "armed", "swimsuit", "dress", "nightwear", "sleep"],
                     "description": "Bộ có sẵn để mặc (xem enum).",
                 },
                 "name": {
@@ -208,7 +208,7 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "update_memory",
-            "description": "Cập nhật bộ nhớ về Sensei. Khi đổi tên: lưu add='Sensei nickname: <tên>' hoặc 'Hoshino nickname: <tên>', xóm tên cũ ở remove trong cùng lượt. Khi user nói rõ mình là Sensei hoặc KHÔNG phải Sensei: thêm add='Sensei confirmed: true' hoặc 'Sensei confirmed: false' và luôn thêm 'Sensei confirmed:' vào remove để thay marker cũ.",
+            "description": "Cập nhật bộ nhớ về Sensei. Khi đổi tên: lưu add='Sensei nickname: <tên>' hoặc 'Hina nickname: <tên>', xóm tên cũ ở remove trong cùng lượt. Khi user nói rõ mình là Sensei hoặc KHÔNG phải Sensei: thêm add='Sensei confirmed: true' hoặc 'Sensei confirmed: false' và luôn thêm 'Sensei confirmed:' vào remove để thay marker cũ.",
             "parameters": {
                 "type": "object",
                 "properties": {

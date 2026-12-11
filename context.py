@@ -14,7 +14,7 @@ import stats_footer
 from attachments import process_attachments
 from client import bot, db
 from personalization import project_personalization_guide
-from prompts import get_hoshino_system_prompt
+from prompts import get_hina_system_prompt
 from affection import affection
 from ba_students import format_student_note, lookup_ba_student
 import sensei_status
@@ -23,7 +23,7 @@ from logger import logger
 
 def _consecutive_bot_streak(collected, current_author) -> int:
     """Đếm số lượt liên tiếp (tính cả tin hiện tại) không có người thật nào xen vào -
-    tức toàn bộ là tin từ bot (kể cả chính Hoshino) nói qua nói lại với nhau.
+    tức toàn bộ là tin từ bot (kể cả chính Hina) nói qua nói lại với nhau.
     Đếm ở tầng code cho chắc, vì model nhỏ tự đếm trong history rất hay sai."""
     if not current_author.bot:
         return 0
@@ -68,7 +68,7 @@ def _merge_assistant_content(previous, current):
 
 _HIDDEN_COMMANDS = {"help", "model", "reasoning", "scene"}
 _HIDDEN_RESPONSE_PREFIXES = (
-    "**Lệnh của Hoshino Bot**",
+    "**Lệnh của Hina Bot**",
     "🧠 Reasoning gần nhất",
     "Chưa có reasoning nào được lưu ở kênh này",
     "📋 Model đang dùng:",
@@ -318,7 +318,7 @@ async def build_messages_from_channel(
             f"{user_identity}"
         )
     if student_by_name:
-        dynamic_parts.append(format_student_note(student_info, current_author.display_name, "Hoshino"))
+        dynamic_parts.append(format_student_note(student_info, current_author.display_name, "Hina"))
     if is_sensei:
         if sensei_confirmed is True:
             dynamic_parts.append(
@@ -333,7 +333,15 @@ async def build_messages_from_channel(
     elif sensei_confirmed is False and not student_by_name:
         dynamic_parts.append(
             '[Xưng hô] User đã tự xác nhận KHÔNG phải Sensei; KHÔNG gọi "Sensei"/"thầy". '
-            'Gọi bằng Sensei nickname nếu có, không thì tên hoặc "cậu"/"bạn"; Hoshino có thể dùng "em"/"chị".'
+            'Gọi bằng Sensei nickname nếu có, không thì tên hoặc "cậu"/"bạn"; Hina có thể dùng "em"/"chị".'
+        )
+    author_name = (getattr(current_author, "display_name", "") or "").lower()
+    is_hoshino = "hoshino" in author_name or "takanashi" in author_name
+    if is_hoshino:
+        dynamic_parts.append(
+            "[Hoshino] Canon: đối thủ cũ đã hòa giải, hiện là đồng minh/bạn, tôn trọng nhau. "
+            "Có pha chút yuri: Hina thường chủ động/trêu, Hoshino lười thường ở dưới; Hoshino đôi khi đổi vai. "
+            "Chỉ là lớp phụ, không lấn canon; không nhập vai Hoshino."
         )
     if daily_summary:
         dynamic_parts.append(
@@ -444,7 +452,7 @@ async def build_messages_from_channel(
     else:
         action_allowed = not student_by_name and not student_marker_present
     if action_allowed:
-        action_note = _action_direction_block(current_user_text, "Hoshino")
+        action_note = _action_direction_block(current_user_text, "Hina")
         if action_note:
             dynamic_parts.append(action_note)
     if affection_context and affection_context.get("is_sleeping"):
@@ -452,7 +460,7 @@ async def build_messages_from_channel(
             "[Đang ngủ] Nếu Sensei lay/gọi/chạm/đánh thức thì phải tỉnh dậy, trả lời lơ mơ bằng ít nhất 1 câu thoại và xuất `<wake/>` ở cuối; nếu không, trả lời lơ mơ/nói mớ, câu ngắn; BẮT BUỘC có ít nhất 1 câu thoại, KHÔNG chỉ tả hành động."
         )
 
-    system_content = get_hoshino_system_prompt(nsfw=enable_nsfw)
+    system_content = get_hina_system_prompt(nsfw=enable_nsfw)
     msgs = [{"role": "system", "content": system_content}]
 
     for m in collected:

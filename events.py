@@ -147,7 +147,7 @@ async def _run_request(channel, request, state):
                         request_author, request_author.id, channel.id,
                     )
                 if (request.get("model_info") or {}).get("profile_id"):
-                    reply = "...endpoint model đang lỗi, Sensei kiểm tra lại profile trong `!hoshino config` nha."
+                    reply = "...endpoint model đang lỗi, Sensei kiểm tra lại profile trong `!hina config` nha."
                 else:
                     reply = f"...lỗi rồi, chắc server sập. ({summarize_error(e)})"
                 used_messages = None

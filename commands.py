@@ -78,12 +78,12 @@ def _vi_why(line: str) -> str:
         line = pattern.sub(replacement, line)
     return line
 
-HELP_TEXT = f"""**Lệnh của Hoshino Bot** (prefix: `{config.BOT_PREFIX}`)
-`{config.BOT_PREFIX} <nội dung>` - Nói chuyện với Hoshino
-{_CONFIG_HELP_LINE}{_MODEL_HELP_LINE}`{config.BOT_PREFIX} clear` - Đánh dấu mốc, Hoshino sẽ không đọc lịch sử cũ hơn mốc này nữa
-`{config.BOT_PREFIX} addchannel` - Bật auto-respond cho kênh hiện tại (Hoshino trả lời mọi tin nhắn, không cần prefix/mention)
+HELP_TEXT = f"""**Lệnh của Hina Bot** (prefix: `{config.BOT_PREFIX}`)
+`{config.BOT_PREFIX} <nội dung>` - Nói chuyện với Hina
+{_CONFIG_HELP_LINE}{_MODEL_HELP_LINE}`{config.BOT_PREFIX} clear` - Đánh dấu mốc, Hina sẽ không đọc lịch sử cũ hơn mốc này nữa
+`{config.BOT_PREFIX} addchannel` - Bật auto-respond cho kênh hiện tại (Hina trả lời mọi tin nhắn, không cần prefix/mention)
 `{config.BOT_PREFIX} removechannel` - Tắt auto-respond cho kênh hiện tại
-`{config.BOT_PREFIX} remember <nội dung>` - Nhờ Hoshino ghi nhớ điều gì đó về bạn
+`{config.BOT_PREFIX} remember <nội dung>` - Nhờ Hina ghi nhớ điều gì đó về bạn
 `{config.BOT_PREFIX} identity` - Đặt/sửa identity (mô tả bản thân/nhân vật) luôn được nạp vào context
 `{config.BOT_PREFIX} forget` - Xoá toàn bộ ghi nhớ về bạn (xác nhận bằng modal)
 `{config.BOT_PREFIX} reasoning` - Xem reasoning gần nhất mà model đã suy nghĩ ở kênh này (nếu model có hỗ trợ)
@@ -98,7 +98,7 @@ HELP_TEXT = f"""**Lệnh của Hoshino Bot** (prefix: `{config.BOT_PREFIX}`)
 `{config.BOT_PREFIX} lust reset` - Reset Lust về 0 (manual)
 `{config.BOT_PREFIX} arousal reset [@user]` - Reset arousal (hưng phấn) về 0; kèm @user nếu là admin
 `{config.BOT_PREFIX} speedrun` - Bật/tắt speedrun mode (lần đầu bật: Bond lên 60 + cộng Lust; Bond tăng x2.5, dễ chủ động 18+ hơn. Tắt KHÔNG mất tiến độ đã gain)
-`{config.BOT_PREFIX} gift` - Tặng quà cho Hoshino (dropdown, `gift <món>` hoặc quà tự chọn)
+`{config.BOT_PREFIX} gift` - Tặng quà cho Hina (dropdown, `gift <món>` hoặc quà tự chọn)
 `{config.BOT_PREFIX} outfit` - Tủ đồ: đổi preset, thêm/sửa/xoá trang phục tự chọn (mô tả cả bộ, không chỉ phụ kiện)
 `{config.BOT_PREFIX} scene` - Mở bảng scene của kênh (preset, preset riêng, cảnh tạm)
 `{config.BOT_PREFIX} help` - Xem lại danh sách lệnh này
@@ -205,7 +205,7 @@ class ModelSelectView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... cái dropdown này của người khác mà Sensei.", ephemeral=True
+                "Haa...... cái dropdown này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -316,7 +316,7 @@ def _config_embed(
         ),
         inline=False,
     )
-    embed.set_footer(text="Model sẽ tự dò từ endpoint; model riêng hiện trong !hoshino model.")
+    embed.set_footer(text="Model sẽ tự dò từ endpoint; model riêng hiện trong !hina model.")
     return embed
 
 
@@ -497,7 +497,7 @@ class EndpointConfigView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
+                "Haa...... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -690,7 +690,7 @@ class ConfigView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
+                "Haa...... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -1033,7 +1033,7 @@ class NsfwConfigView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
+                "Haa...... bảng cấu hình này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -1170,7 +1170,7 @@ class IdentityView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message(
-                "Uhe~... identity này của người khác mà Sensei.", ephemeral=True
+                "Haa...... identity này của người khác mà Sensei.", ephemeral=True
             )
             return False
         return True
@@ -1574,7 +1574,7 @@ class IntimacyStatsView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.user_id:
             await interaction.response.send_message(
-                "Uhe~ mấy số này của người khác mà...", ephemeral=True
+                "Haa... mấy số này của người khác mà...", ephemeral=True
             )
             return False
         return True
@@ -1646,7 +1646,7 @@ async def handle_command(message: discord.Message, user_text: str) -> bool:
     if lowered in ("addchannel", "add channel"):
         perms = getattr(message.author, "guild_permissions", None)
         if not message.guild or not (perms and perms.manage_guild):
-            await message.channel.send("Uhe~... cái này cần quyền quản lý server mới bật được á Sensei.")
+            await message.channel.send("Haa...... cái này cần quyền quản lý server mới bật được á Sensei.")
             return True
         await db.add_auto_channel(message.channel.id, message.guild.id)
         await message.channel.send(f"Đã bật auto-respond ở kênh này. Giờ em sẽ trả lời mọi tin nhắn ở đây luôn~")
@@ -1655,7 +1655,7 @@ async def handle_command(message: discord.Message, user_text: str) -> bool:
     if lowered in ("removechannel", "remove channel"):
         perms = getattr(message.author, "guild_permissions", None)
         if not message.guild or not (perms and perms.manage_guild):
-            await message.channel.send("Uhe~... cái này cần quyền quản lý server mới tắt được á Sensei.")
+            await message.channel.send("Haa...... cái này cần quyền quản lý server mới tắt được á Sensei.")
             return True
         removed = await db.remove_auto_channel(message.channel.id)
         if removed:
@@ -1668,7 +1668,7 @@ async def handle_command(message: discord.Message, user_text: str) -> bool:
         note = user_text[len("remember "):].strip()
         if note:
             await db.append_memory(message.author.id, note)
-            await message.channel.send("Uhe~ em nhớ rồi đó nha.")
+            await message.channel.send("Haa... em nhớ rồi đó nha.")
         else:
             await message.channel.send("Nhớ... cái gì cơ Sensei? Chưa thấy nói gì hết á.")
         return True
@@ -1770,7 +1770,7 @@ async def handle_command(message: discord.Message, user_text: str) -> bool:
     if lowered == "speedrun":
         result = await affection.toggle_speedrun(message.author.id)
         if result["state"]:
-            lines = ["Uhe~ Speedrun mode đã BẬT rồi đó nha~"]
+            lines = ["Haa... Speedrun mode đã BẬT rồi đó nha~"]
             if result.get("bond_raised"):
                 lines.append(
                     f"Bond của Sensei đã được nâng lên mốc {int(config.SPEEDRUN_BOND_START)} "
@@ -1793,7 +1793,7 @@ async def handle_command(message: discord.Message, user_text: str) -> bool:
             )
         else:
             lines = [
-                "Uhe~ Speedrun mode đã TẮT rồi đó nha~",
+                "Haa... Speedrun mode đã TẮT rồi đó nha~",
                 "Bond và Lust Sensei đã có vẫn giữ nguyên, không bị giảm đâu — chỉ là hết tăng nhanh thôi.",
             ]
         await message.channel.send("\n".join(lines))
@@ -1847,7 +1847,7 @@ async def handle_command(message: discord.Message, user_text: str) -> bool:
 
     if lowered == "promises":
         if message.guild is not None:
-            await message.channel.send("Uhe~ chuyện lời hứa chỉ xem trong DM thôi nha Sensei.")
+            await message.channel.send("Haa... chuyện lời hứa chỉ xem trong DM thôi nha Sensei.")
             return True
         await message.channel.send(embed=await _promises_embed(message.author.id))
         return True

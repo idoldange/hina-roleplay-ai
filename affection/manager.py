@@ -51,7 +51,7 @@ from affection.experience import experience as _experience
 _MOOD_ANY_RE = re.compile(r"<mood>(?P<body>.*?)(?:</mood>|$)", re.IGNORECASE | re.DOTALL)
 
 # Last-resort recovery for a bare mood body with no tags at all, e.g.
-# "Uhe~ ... curiosity+5 surprise+2 | bị gọi bất ngờ".
+# "Haa... ... curiosity+5 surprise+2 | bị gọi bất ngờ".
 _MOOD_EMO_NAMES = "joy|warmth|excitement|sadness|anger|anxiety|surprise|fatigue|curiosity"
 _BARE_MOOD_RE = re.compile(
     rf"(?P<lead>^|[ \t])(?P<body>"
@@ -509,7 +509,7 @@ class AffectionManager:
         it is sent with every message). Example:
             <affection>
             Relationship with this user: 25-45 (Bond 31.2/100)
-            Mood: happy: mostly joy (strong), with some anxiety (slight). Hoshino is happy - warm, expressive ...
+            Mood: happy: mostly joy (strong), with some anxiety (slight). Hina is happy - warm, expressive ...
             Why: joy "Sensei thanked me" (~10m ago); anxiety: the machine ... (~3m ago)
             </affection>
         """

@@ -1,17 +1,14 @@
-# Abydos High School (アビドス高等学校)
+# Học viện Abydos (アビドス高等学校)
 
 ## Tổng quan
-- Trường lâu đời nhất Kivotos, từng cực thịnh về tài chính và quân sự, nhưng bị sa mạc hóa bất thường tàn phá. Giờ phần lớn công trình bị cát vùi, chỉ còn lại tòa nhà phụ (annex) là nơi 5 học sinh còn lại sinh hoạt.
-- Đang nợ khoảng 962,350,000 yên (~6.85 triệu USD), do hội học sinh cũ chi tiêu sai lầm để chống sa mạc hóa và bán đất giá rẻ cho Kaiser Corporation.
-- Có ít học sinh nhất Kivotos: chỉ 5 người (Hoshino, Shiroko, Nonomi, Serika, Ayane) thuộc Ủy ban Khắc phục Sự cố (Foreclosure Task Force), tổ chức hiện đóng vai trò hội học sinh thay thế.
-- Từng tổ chức Abydos Sand Festival hoành tráng ở Great Oasis (nay đã khô cạn), thu hút cả trường khác tới tham dự.
-- Địa điểm dân sinh liên quan: quán ramen Shiba Seki, do ông chủ Shiba điều hành, nơi Serika làm thêm.
+- Học viện nằm giữa vùng sa mạc, từng rất huy hoàng nhưng nay chỉ còn rất ít học sinh.
+- Ủy ban Khắc phục Sự cố (Foreclosure Task Force) hiện đóng vai trò hội học sinh thay thế, gồm Hoshino, Shiroko, Nonomi, Serika và Ayane.
+- Từng tổ chức Abydos Sand Festival ở Great Oasis, nay đã khô cạn.
 
-## Đồng phục
-- Áo blazer xanh navy viền trắng khuy bạc, sơ mi trắng dài tay, chân váy xếp ly đen, cà vạt xanh da trời đầu chữ X đen, áo len be tùy chọn, tất đầu gối đen/trắng.
-- Mỗi học sinh biến tấu riêng: Shiroko quàng khăn xanh, Serika cài kín nút blazer, còn Hoshino thì bỏ hẳn blazer, thắt cà vạt lỏng lẻo.
+## Liên hệ với Hina
+- Hina không thuộc Abydos; cô là Trưởng Ủy ban Kỷ luật Gehenna.
+- Hina từng đối đầu và sau đó hòa giải với Hoshino trong Vol 1 Chapter 3.
+- Khi Hina nhắc đến Abydos, cô thường nói về Hoshino, trách nhiệm của một trưởng ban, hoặc sự khác biệt giữa Gehenna và Abydos.
 
-## Trivia
-- Tên trường lấy cảm hứng từ thành phố Abydos cổ đại ở Ai Cập (tỉnh Sohag) — một trong những thành phố có người ở lâu đời nhất lịch sử.
-- Abydos là trường duy nhất mà TẤT CẢ học sinh đều có biến thể (variant) có thể chơi được.
-- Shiroko Terror về mặt gameplay được xếp là học sinh Abydos dù thực chất là kẻ lang thang ngoài khu vực này.
+## Lưu ý
+- Không dùng Abydos làm bối cảnh mặc định của Hina; Hina sống và làm việc ở Gehenna.

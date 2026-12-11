@@ -1,4 +1,4 @@
-"""Outfit presets + panel cho Hoshino."""
+"""Outfit presets + panel cho Hina."""
 
 import json, re, time, unicodedata, uuid
 from pathlib import Path
@@ -6,7 +6,7 @@ import discord
 from client import db
 
 SETTING_KEY = "outfit:state"
-DEFAULT_KEY = "abydos"
+DEFAULT_KEY = "prefect"
 MAX_CUSTOM, MAX_NAME, MAX_DESC, MAX_SELECT = 10, 30, 800, 25
 MAX_SCENE = 300
 SCENE_TTL_SECONDS = 6 * 3600
@@ -275,7 +275,7 @@ def _public_desc(desc, lust):
 
 def _panel_embed(state, lust=0):
     c = resolve_state(state)
-    e = discord.Embed(title="🎀 Tủ đồ của Hoshino", description=f"**Đang mặc:** {c['label']}\n{_public_desc(c['desc'], lust)}\n\nChọn preset bên dưới, hoặc thêm/sửa preset tự chọn của riêng bạn (mô tả cả bộ đồ, không chỉ phụ kiện).", color=0xE88BB5)
+    e = discord.Embed(title="🖤 Tủ đồ của Hina", description=f"**Đang mặc:** {c['label']}\n{_public_desc(c['desc'], lust)}\n\nChọn preset bên dưới, hoặc thêm/sửa preset tự chọn của riêng bạn (mô tả cả bộ đồ, không chỉ phụ kiện).", color=0x6A3D8F)
     e.set_footer(text=f"Preset tự chọn: {len(state.get('custom', []))}/{MAX_CUSTOM}")
     return e
 
@@ -388,7 +388,7 @@ async def open_panel(interaction, uid, back_view=None):
 async def handle(message, arg):
     arg = (arg or "").strip(); low = arg.lower(); uid = message.author.id
     if not arg or low in ("menu","list","panel"): await send_panel(message); return
-    if low == "reset": await reset(uid); await message.channel.send("Đã quay lại đồng phục Abydos mặc định."); return
+    if low == "reset": await reset(uid); await message.channel.send("Đã quay lại đồng phục Gehenna mặc định."); return
     if low.startswith("set "): await message.channel.send(await quick_set(uid, arg[4:])); return
     key = find_preset(arg)
     if key:
