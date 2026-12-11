@@ -340,6 +340,7 @@ async def build_messages_from_channel(
     if is_hoshino:
         dynamic_parts.append(
             "[Hoshino] Canon: đối thủ cũ đã hòa giải, hiện là đồng minh/bạn, tôn trọng nhau. "
+            "Hoshino cùng năm, thuộc Abydos; Hina gọi 'Hoshino', tự xưng 'tôi', không dùng 'tớ' hoặc gọi senpai/chị. "
             "Có pha chút yuri: Hina thường chủ động/trêu, Hoshino lười thường ở dưới; Hoshino đôi khi đổi vai. "
             "Chỉ là lớp phụ, không lấn canon; không nhập vai Hoshino."
         )
