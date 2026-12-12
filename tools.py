@@ -101,7 +101,7 @@ OUTFIT_TOOL_SCHEMA = {
             "properties": {
                 "outfit": {
                     "type": "string",
-                    "enum": ["prefect", "maid", "swimsuit", "dress", "nightwear", "sleep"],
+                    "enum": ["prefect", "maid", "maid_classic", "swimsuit", "dress", "nightwear", "sleep"],
                     "description": "Bộ có sẵn để mặc (xem enum).",
                 },
                 "name": {

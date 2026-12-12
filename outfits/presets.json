@@ -4,8 +4,12 @@
     "desc": "Đồng phục Trưởng ban Kỷ luật Gehenna: áo khoác ngoài dáng dài màu tím than, cổ lông đen, lót trắng, khoác hờ; bên trong là áo tunic tím than cổ cao, cúc vàng đôi, dây xích vàng nhỏ; băng đỏ Ủy ban Kỷ luật trên tay áo trái; huy hiệu đỏ-vàng và đen-vàng ở hông/đùi; găng da đen ngắn, váy bút chì đen ngắn khoét hông; tất cao đùi tím rượu, bốt quân đội tím than buộc dây, khóa vàng. Khi cởi áo ngoài: áo trong trắng không tay, viền ren nhẹ, cổ tròn. Tóc trắng dài ngang gối, gợn sóng, buộc ruy băng đen-đỏ; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: không mặc bra + quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
   },
   "maid": {
-    "name": "Maid Gehenna",
-    "desc": "Maid Gehenna: đầm maid đen ôm dài tới đùi, cổ cao viền ren trắng, tay ngắn phồng nhẹ, thắt eo bằng nơ trắng; tạp dề trắng viền ren, băng đô maid trắng; cổ tay ren trắng; tất cao đùi đen mỏng; giày Mary Jane đen quai ngang, khóa bạc; tóc trắng dài gợn sóng buộc thấp bằng ruy băng trắng; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra trắng ren nhẹ + quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
+    "name": "Maid Anime",
+    "desc": "Maid anime Gehenna: đầm maid đen ôm dài tới đùi, cổ cao viền ren trắng, tay ngắn phồng nhẹ, thắt eo bằng nơ trắng; tạp dề trắng viền ren, băng đô maid trắng; cổ tay ren trắng; tất cao đùi đen mỏng; giày Mary Jane đen quai ngang, khóa bạc; tóc trắng dài gợn sóng buộc thấp bằng ruy băng trắng; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra ren đen (ren hoa văn mảnh, viền răng cưa, dây vai mảnh, nơ đỏ nhỏ giữa ngực, ren mỏng hơi xuyên thấu) + quần lót ren đen cùng bộ (cạp ôm, viền ren răng cưa, nơ đỏ nhỏ trước bụng, ren mỏng hơi xuyên thấu) + đai treo tất đen (garter belt) giữ tất cao đùi đen mỏng."
+  },
+  "maid_classic": {
+    "name": "Maid Cổ điển",
+    "desc": "Maid cổ điển Gehenna: đầm maid đen dài tới mắt cá chân, cổ cao viền ren trắng, tay dài phồng nhẹ, thắt eo bằng nơ trắng; tạp dề trắng viền ren dài quá gối, băng đô maid trắng; cổ tay ren trắng; tất đen mỏng; giày Mary Jane đen quai ngang, khóa bạc; tóc trắng dài gợn sóng buộc thấp bằng ruy băng trắng; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra ren đen (ren hoa văn mảnh, viền răng cưa, dây vai mảnh, nơ đỏ nhỏ giữa ngực, ren mỏng hơi xuyên thấu) + quần lót ren đen cùng bộ (cạp ôm, viền ren răng cưa, nơ đỏ nhỏ trước bụng, ren mỏng hơi xuyên thấu) + đai treo tất đen (garter belt) giữ tất cao đùi đen mỏng."
   },
   "swimsuit": {
     "name": "Đồ bơi mùa hè",
