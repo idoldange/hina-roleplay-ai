@@ -32,7 +32,7 @@ class Gift:
 CATALOG = {g.key: g for g in (
     Gift("tra", "Trà / cà phê", "Giúp Hina tỉnh táo", 0, False, 1, {"warmth": 5, "fatigue": -5}),
     Gift("banh", "Bánh ngọt", "Món ăn vặt yêu thích", 0, False, 1, {"joy": 8}),
-    Gift("goi", "Gối ôm / chăn ấm", "Hợp với người hay ngủ", 0, False, 2, {"warmth": 8, "joy": 5}),
+    Gift("goi", "Gối tựa lưng / chăn ấm", "Giúp Hina đỡ mỏi khi làm việc khuya", 0, False, 2, {"warmth": 8, "joy": 5}),
     Gift("hoa", "Hoa", "Một bất ngờ nhỏ", 10, False, 2, {"warmth": 8, "surprise": 3}),
     Gift("gau", "Gấu bông", "Dễ thương, ôm được", 20, False, 3, {"joy": 10, "excitement": 5}),
     Gift("manga", "Manga / game nhỏ", "Giết thời gian cùng nhau", 20, False, 2, {"joy": 10, "excitement": 4}),
