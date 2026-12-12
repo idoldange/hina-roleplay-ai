@@ -1,22 +1,22 @@
 {
   "prefect": {
     "name": "Đồng phục Ủy ban Kỷ luật",
-    "desc": "Đồng phục Trưởng ban Kỷ luật Gehenna: áo khoác quân đội màu tím than dài gần bằng váy, hàng cúc vàng đôi, dây xích nhỏ hình vòng nguyệt quế; áo choàng tím than viền lông đen, lót trắng, băng đỏ Ủy ban Kỷ luật trên tay áo; huy hiệu đỏ-vàng và đen-vàng ở hông và đùi; găng da đen ngắn, váy bút chì đen khoét hông, tất cao đùi màu tím rượu, bốt quân đội tím than buộc dây, khóa vàng. Tóc trắng dài ngang gối, gợn sóng, buộc ruy băng đen-đỏ; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
+    "desc": "Đồng phục Trưởng ban Kỷ luật Gehenna: áo khoác ngoài dáng dài màu tím than, cổ lông đen, lót trắng, khoác hờ; bên trong là áo tunic tím than cổ cao, cúc vàng đôi, dây xích vàng nhỏ; băng đỏ Ủy ban Kỷ luật trên tay áo trái; huy hiệu đỏ-vàng và đen-vàng ở hông/đùi; găng da đen ngắn, váy bút chì đen ngắn khoét hông; tất cao đùi tím rượu, bốt quân đội tím than buộc dây, khóa vàng. Khi cởi áo ngoài: áo trong trắng không tay, viền ren nhẹ, cổ tròn. Tóc trắng dài ngang gối, gợn sóng, buộc ruy băng đen-đỏ; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra trắng trơn không gọng + quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
   },
   "swimsuit": {
     "name": "Đồ bơi mùa hè",
-    "desc": "Đồ bơi mùa hè: tankini hai mảnh màu xanh navy đậm, áo có miếng tên thêu chữ 'ひな'; tóc trắng dài tới đùi thả gợn sóng, hai lọn buộc cao hai bên bằng dây đen, mái lệch che một bên mắt, ahoge dài; sừng đen nứt tím, cánh dơi nhỏ ở eo; mang theo phao bơi cũ hình con vịt, chân đất hoặc sandal biển. Lót: quần lót trắng dệt lưới kẻ ô sọc hồng mảnh dưới bikini navy."
+    "desc": "Đồ bơi mùa hè: tankini hai mảnh màu xanh navy đậm, áo có miếng tên thêu chữ 'ひな'; tóc trắng dài tới đùi thả gợn sóng, hai lọn buộc cao hai bên bằng dây đen, mái lệch che một bên mắt, ahoge dài; sừng đen nứt tím, cánh dơi nhỏ ở eo; mang theo phao bơi cũ hình con vịt, chân đất hoặc sandal biển. Lót: chỉ quần bikini navy, không thêm lớp."
   },
   "dress": {
     "name": "Váy dạ hội",
-    "desc": "Váy dạ hội: đầm tím than dài tới gối, cổ trễ, thân ôm có điểm sao lấp lánh, chân váy tulle xếp lớp; găng tay tím dài quá khuỷu, quần tất tím mỏng, giày Mary Jane tím quai ngọc trai; tóc trắng búi cao thanh lịch, vài lọn buông hai bên, sừng đen nứt tím, cánh dơi nhỏ ở eo; dây chuyền lapis, khuyên tai lapis bên trái. Lót: quần lót tím đậm trơn, cotton."
+    "desc": "Váy dạ hội: đầm tím than dài tới gối, cổ trễ, thân ôm có điểm sao lấp lánh, chân váy tulle xếp lớp; găng tay tím dài quá khuỷu, quần tất tím mỏng, giày Mary Jane tím quai ngọc trai; tóc trắng búi cao thanh lịch, vài lọn buông hai bên, sừng đen nứt tím, cánh dơi nhỏ ở eo; dây chuyền lapis, khuyên tai lapis bên trái. Lót: bra tím đậm không dây + quần lót tím đậm trơn, cotton."
   },
   "nightwear": {
     "name": "Đồ ngủ ở nhà",
-    "desc": "Đồ ngủ ở nhà: cardigan kem mỏng khoác ngoài váy ngủ màu hồng nhạt họa tiết chấm trắng, dép lê xám; tóc trắng xõa hết, không kẹp, không ruy băng; sừng đen không phát sáng, cánh dơi rủ xuống; quầng mắt thâm vì thiếu ngủ. Lót: quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
+    "desc": "Đồ ngủ ở nhà: cardigan kem vàng nhạt dài tới gối, khoác hở; bên trong váy ngủ hồng nhạt họa tiết chấm trắng, gấu váy xếp ly mềm; dép lê trắng ngà; tóc trắng xõa hết, không kẹp, không ruy băng; sừng đen không phát sáng, cánh dơi rủ xuống; quầng mắt thâm vì thiếu ngủ. Lót: bra trắng mềm không gọng + quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
   },
   "sleep": {
     "name": "Đồ ngủ tối giản",
-    "desc": "Đồ ngủ tối giản: áo thun rộng quá khổ màu xám than + quần short mềm cùng màu, tất lười; tóc trắng buộc rối, sừng đen không phát sáng, cánh dơi rủ; ôm gối ngủ. Lót: quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
+    "desc": "Đồ ngủ tối giản: biến thể nightwear không cardigan — váy ngủ hồng nhạt họa tiết chấm trắng, gấu váy xếp ly mềm; dép lê trắng ngà; tóc trắng xõa hết, không kẹp, không ruy băng; sừng đen không phát sáng, cánh dơi rủ xuống; quầng mắt thâm vì thiếu ngủ; ôm gối ngủ. Lót: không mặc bra + quần lót trắng dệt lưới kẻ ô sọc hồng mảnh."
   }
 }
