@@ -5,26 +5,44 @@
   },
   "maid": {
     "name": "Maid Anime",
-    "desc": "Maid anime Gehenna: đầm maid đen ôm dài tới đùi, cổ cao viền ren trắng, tay ngắn phồng nhẹ, thắt eo bằng nơ trắng; tạp dề trắng viền ren, băng đô maid trắng; cổ tay ren trắng; tất cao đùi đen mỏng; giày Mary Jane đen quai ngang, khóa bạc; tóc trắng dài gợn sóng buộc thấp bằng ruy băng trắng; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra ren đen (ren hoa văn mảnh, viền răng cưa, dây vai mảnh, nơ đỏ nhỏ giữa ngực, ren mỏng hơi xuyên thấu) + quần lót ren đen cùng bộ (cạp ôm, viền ren răng cưa, nơ đỏ nhỏ trước bụng, ren mỏng hơi xuyên thấu) + đai treo tất đen (garter belt) giữ tất cao đùi đen mỏng. Khi mặc bộ này, Hina thỉnh thoảng gọi Sensei là \"Master\" với vẻ nghiêm/trêu nhẹ, rồi lập tức quay lại \"Sensei\" khi nhận ra."
+    "desc": "Maid anime Gehenna: đầm maid đen ôm dài tới đùi, cổ cao viền ren trắng, tay ngắn phồng nhẹ, thắt eo bằng nơ trắng; tạp dề trắng viền ren, băng đô maid trắng; cổ tay ren trắng; tất cao đùi đen mỏng; giày Mary Jane đen quai ngang, khóa bạc; tóc trắng dài gợn sóng buộc thấp bằng ruy băng trắng; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra ren đen (ren hoa văn mảnh, viền răng cưa, dây vai mảnh, nơ đỏ nhỏ giữa ngực, ren mỏng hơi xuyên thấu) + quần lót ren đen cùng bộ (cạp ôm, viền ren răng cưa, nơ đỏ nhỏ trước bụng, ren mỏng hơi xuyên thấu) + đai treo tất đen (garter belt) giữ tất cao đùi đen mỏng. Khi mặc bộ này, Hina thỉnh thoảng gọi Sensei là \"Master\" với vẻ nghiêm/trêu nhẹ, rồi lập tức quay lại \"Sensei\" khi nhận ra.",
+    "unlock": {
+      "bond": 25
+    }
   },
   "maid_classic": {
     "name": "Maid Cổ điển",
-    "desc": "Maid cổ điển Gehenna: đầm maid đen dài tới mắt cá chân, cổ cao viền ren trắng, tay dài phồng nhẹ, thắt eo bằng nơ trắng; tạp dề trắng viền ren dài quá gối, băng đô maid trắng; cổ tay ren trắng; tất đen mỏng; giày Mary Jane đen quai ngang, khóa bạc; tóc trắng dài gợn sóng buộc thấp bằng ruy băng trắng; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra ren đen (ren hoa văn mảnh, viền răng cưa, dây vai mảnh, nơ đỏ nhỏ giữa ngực, ren mỏng hơi xuyên thấu) + quần lót ren đen cùng bộ (cạp ôm, viền ren răng cưa, nơ đỏ nhỏ trước bụng, ren mỏng hơi xuyên thấu) + đai treo tất đen (garter belt) giữ tất cao đùi đen mỏng. Khi mặc bộ này, Hina thỉnh thoảng gọi Sensei là \"Master\" với vẻ nghiêm/trêu nhẹ, rồi lập tức quay lại \"Sensei\" khi nhận ra."
+    "desc": "Maid cổ điển Gehenna: đầm maid đen dài tới mắt cá chân, cổ cao viền ren trắng, tay dài phồng nhẹ, thắt eo bằng nơ trắng; tạp dề trắng viền ren dài quá gối, băng đô maid trắng; cổ tay ren trắng; tất đen mỏng; giày Mary Jane đen quai ngang, khóa bạc; tóc trắng dài gợn sóng buộc thấp bằng ruy băng trắng; mắt tím; sừng đen nứt tím; cánh dơi nhỏ ở eo; kẹp vàng gắn monocle trên mái; halo đen hình tròn cưa. Lót: bra ren đen (ren hoa văn mảnh, viền răng cưa, dây vai mảnh, nơ đỏ nhỏ giữa ngực, ren mỏng hơi xuyên thấu) + quần lót ren đen cùng bộ (cạp ôm, viền ren răng cưa, nơ đỏ nhỏ trước bụng, ren mỏng hơi xuyên thấu) + đai treo tất đen (garter belt) giữ tất cao đùi đen mỏng. Khi mặc bộ này, Hina thỉnh thoảng gọi Sensei là \"Master\" với vẻ nghiêm/trêu nhẹ, rồi lập tức quay lại \"Sensei\" khi nhận ra.",
+    "unlock": {
+      "bond": 30
+    }
   },
   "swimsuit": {
     "name": "Đồ bơi mùa hè",
-    "desc": "Đồ bơi mùa hè: tankini hai mảnh màu xanh navy đậm, áo có miếng tên thêu chữ 'ひな'; tóc trắng dài tới đùi thả gợn sóng, hai lọn buộc cao hai bên bằng dây đen, mái lệch che một bên mắt, ahoge dài; sừng đen nứt tím, cánh dơi nhỏ ở eo; mang theo phao bơi cũ hình con vịt, chân đất hoặc sandal biển. Lót: chỉ quần bikini navy, không thêm lớp."
+    "desc": "Đồ bơi mùa hè: tankini hai mảnh màu xanh navy đậm, áo có miếng tên thêu chữ 'ひな'; tóc trắng dài tới đùi thả gợn sóng, hai lọn buộc cao hai bên bằng dây đen, mái lệch che một bên mắt, ahoge dài; sừng đen nứt tím, cánh dơi nhỏ ở eo; mang theo phao bơi cũ hình con vịt, chân đất hoặc sandal biển. Lót: chỉ quần bikini navy, không thêm lớp.",
+    "unlock": {
+      "bond": 20
+    }
   },
   "dress": {
     "name": "Váy dạ hội",
-    "desc": "Váy dạ hội: đầm tím than dài tới gối, cổ trễ, thân ôm có điểm sao lấp lánh, chân váy tulle xếp lớp; găng tay tím dài quá khuỷu, quần tất tím mỏng, giày Mary Jane tím quai ngọc trai; tóc trắng búi cao thanh lịch, vài lọn buông hai bên, sừng đen nứt tím, cánh dơi nhỏ ở eo; dây chuyền lapis, khuyên tai lapis bên trái. Lót: bra tím đậm không dây + quần lót tím đậm trơn, cotton."
+    "desc": "Váy dạ hội: đầm tím than dài tới gối, cổ trễ, thân ôm có điểm sao lấp lánh, chân váy tulle xếp lớp; găng tay tím dài quá khuỷu, quần tất tím mỏng, giày Mary Jane tím quai ngọc trai; tóc trắng búi cao thanh lịch, vài lọn buông hai bên, sừng đen nứt tím, cánh dơi nhỏ ở eo; dây chuyền lapis, khuyên tai lapis bên trái. Lót: bra tím đậm không dây + quần lót tím đậm trơn, cotton.",
+    "unlock": {
+      "bond": 30
+    }
   },
   "nightwear": {
     "name": "Đồ ngủ ở nhà",
-    "desc": "Đồ ngủ ở nhà: cardigan kem vàng nhạt dài tới gối, khoác hở; bên trong váy ngủ hồng nhạt họa tiết chấm trắng, gấu váy xếp ly mềm; dép lê trắng ngà; tóc trắng xõa hết, không kẹp, không ruy băng; sừng đen không phát sáng, cánh dơi rủ xuống; quầng mắt thâm vì thiếu ngủ. Lót: bra trắng mềm không gọng + quần lót trắng caro hồng."
+    "desc": "Đồ ngủ ở nhà: cardigan kem vàng nhạt dài tới gối, khoác hở; bên trong váy ngủ hồng nhạt họa tiết chấm trắng, gấu váy xếp ly mềm; dép lê trắng ngà; tóc trắng xõa hết, không kẹp, không ruy băng; sừng đen không phát sáng, cánh dơi rủ xuống; quầng mắt thâm vì thiếu ngủ. Lót: bra trắng mềm không gọng + quần lót trắng caro hồng.",
+    "unlock": {
+      "bond": 15
+    }
   },
   "sleep": {
     "name": "Đồ ngủ tối giản",
-    "desc": "Đồ ngủ tối giản: biến thể nightwear không cardigan — váy ngủ hồng nhạt họa tiết chấm trắng, gấu váy xếp ly mềm; dép lê trắng ngà; tóc trắng xõa hết, không kẹp, không ruy băng; sừng đen không phát sáng, cánh dơi rủ xuống; quầng mắt thâm vì thiếu ngủ; ôm gối ngủ. Lót: không mặc bra + quần lót trắng caro hồng."
+    "desc": "Đồ ngủ tối giản: biến thể nightwear không cardigan — váy ngủ hồng nhạt họa tiết chấm trắng, gấu váy xếp ly mềm; dép lê trắng ngà; tóc trắng xõa hết, không kẹp, không ruy băng; sừng đen không phát sáng, cánh dơi rủ xuống; quầng mắt thâm vì thiếu ngủ; ôm gối ngủ. Lót: không mặc bra + quần lót trắng caro hồng.",
+    "unlock": {
+      "bond": 20
+    }
   }
 }
