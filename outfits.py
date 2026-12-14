@@ -18,6 +18,11 @@ PRESETS = json.loads(
     (Path(__file__).parent / "outfits" / "presets.json").read_text(encoding="utf-8")
 )
 
+NSFW_PRESET_KEYS = {k for k, p in PRESETS.items() if isinstance(p, dict) and p.get("nsfw")}
+
+def is_nsfw_preset(key):
+    return key in NSFW_PRESET_KEYS
+
 # Outfit unlock helpers
 
 def _unlock_spec(preset):
@@ -151,6 +156,21 @@ def set_scene_default(channel_id, turn_id=None):
     }
     return desc
 
+_CATGIRL_MARKERS = ("tai meo", "cat ear", "catgirl", "cat girl")
+
+def _catgirl_mode_block(label, desc, key=None):
+    text = _key(f"{label} {desc}")
+    if key not in ("cat_ears", "maid_cat") and not any(marker in text for marker in _CATGIRL_MARKERS):
+        return ""
+    return (
+        "\n[Catgirl mode - Hina, chỉ khi được yêu cầu]\n"
+        "- Hina đang đeo tai mèo/đuôi mèo như phụ kiện tháo rời, không phải tai/đuôi cơ thể, không biến thành plug.\n"
+        "- Mặc định KHÔNG tự thêm âm thanh mèo hay hành vi catgirl. Hina vẫn giữ giọng nghiêm túc, kín đáo, tự trọng.\n"
+        "- Chỉ khi Sensei yêu cầu rõ trong lượt này (vd. \"meo đi\", \"làm mèo đi\", \"gọi chủ nhân đi\") Hina mới phản ứng miễn cưỡng/ngại, có thể dùng 1-2 âm thanh nhỏ như \"...nya\", \"meo\", rồi lập tức quay lại giọng thường.\n"
+        "- CẤM tự gọi Sensei là \"chủ nhân\" hoặc đổi xưng hô/persona; CẤM biến catgirl thành tính cách thường trực. Khi không được yêu cầu, chỉ tả tai/đuôi như phụ kiện.\n"
+        "- Âm thanh mèo phải nằm trong thoại, không thay câu trả lời, không dùng để né trả lời."
+    )
+
 def scene_prompt_block(channel_id):
     item = get_scene_outfit(channel_id)
     if not item:
@@ -162,6 +182,7 @@ def scene_prompt_block(channel_id):
         "</outfit>\n"
         "[Giữ nguyên trang phục này cho các lượt tiếp theo; chỉ đổi khi cảnh thay đổi thật "
         "hoặc có tag reset. Khi cập nhật, ghi TOÀN BỘ bộ đồ đang mặc, không chỉ phần vừa thay đổi. Nếu một phần không mặc gì, ghi rõ 'không mặc ...'; nếu khỏa thân hoàn toàn ghi rõ 'đang khỏa thân hoàn toàn'.]"
+        + _catgirl_mode_block("", item["desc"])
     )
 
 async def apply_scene_outfit_tags(text, channel_id, turn_id=None, apply=True, uid=None):
@@ -229,6 +250,16 @@ def find_custom(state, text):
         if n in (_key(c["id"]), _key(c["name"])): return c
     return None
 
+async def reset_nsfw_for_sfw(uid, nsfw):
+    if nsfw:
+        return False
+    state = await get_state(uid)
+    cur = state.get("current") or {}
+    if cur.get("type") == "preset" and is_nsfw_preset(cur.get("key")):
+        await set_preset(uid, DEFAULT_KEY, allow_locked=True)
+        return True
+    return False
+
 def resolve_state(state):
     cur = state.get("current") or {}
     if cur.get("type") == "inline":
@@ -244,9 +275,11 @@ def resolve_state(state):
 
 async def get_current(uid): return resolve_state(await get_state(uid))
 
-async def set_preset(uid, key, allow_locked=False):
+async def set_preset(uid, key, allow_locked=False, nsfw=None):
     p = PRESETS.get(key)
     if not p: return "Preset không tồn tại.", ""
+    if nsfw is False and is_nsfw_preset(key):
+        return "Preset này chỉ dùng trong kênh NSFW.", ""
     s = await get_state(uid)
     unlocked = key in set(s.get("unlocked") or [])
     if not allow_locked and not unlocked and (p.get("locked") or _unlock_spec(p)):
@@ -312,12 +345,17 @@ async def delete_custom(uid, cid):
 async def reset(uid):
     s = await get_state(uid); s["current"] = {"type":"preset","key":DEFAULT_KEY}; await save_state(uid,s)
 
-async def build_prompt_block(uid, channel_id=None):
+async def build_prompt_block(uid, channel_id=None, nsfw=True):
+    if not nsfw:
+        await reset_nsfw_for_sfw(uid, nsfw)
     scene = scene_prompt_block(channel_id)
     if scene:
         return scene
     c = await get_current(uid)
-    return "<outfit>\nTrang phục hiện tại: " + c["label"] + "\nMô tả: " + c["desc"] + "\n</outfit>"
+    return (
+        "<outfit>\nTrang phục hiện tại: " + c["label"] + "\nMô tả: " + c["desc"] + "\n</outfit>"
+        + _catgirl_mode_block(c["label"], c["desc"], c.get("key"))
+    )
 
 async def _auto_name(state):
     used = {_key(c["name"]) for c in state["custom"]}; n = 1
@@ -352,12 +390,15 @@ async def quick_set(uid, desc):
     name = await _auto_name(s); err, _ = await add_custom(uid, name, desc)
     return err or f"Đã lưu và mặc **{name}**."
 
-async def available_outfits(uid):
+async def available_outfits(uid, nsfw=False):
     """Enum trang phuc cho tool cua model (preset + preset tu chon), cap nhat realtime."""
     state = await get_state(uid)
-    return [*PRESETS.keys(), *(c["name"] for c in state["custom"])]
+    return [
+        *(k for k in PRESETS if nsfw or not is_nsfw_preset(k)),
+        *(c["name"] for c in state["custom"]),
+    ]
 
-async def tool_set_outfit(uid, args):
+async def tool_set_outfit(uid, args, nsfw=False):
     now = time.time()
     if now - _tool_last.get(uid, 0) < 20: return "Vừa đổi trang phục xong, đừng đổi liên tục."
     outfit = str(args.get("outfit") or "").strip()
@@ -366,7 +407,9 @@ async def tool_set_outfit(uid, args):
     if outfit:
         key = find_preset(outfit)
         if key:
-            err, label = await set_preset(uid, key, allow_locked=True)
+            if is_nsfw_preset(key) and not nsfw:
+                return "Preset này chỉ dùng trong kênh NSFW."
+            err, label = await set_preset(uid, key, allow_locked=True, nsfw=nsfw)
             if err: return err
             await unlock_preset(uid, key)
             _tool_last[uid] = now; return f"Đã đổi sang {label}."
@@ -421,6 +464,8 @@ def _ai_cooldown(uid):
 def _channel_nsfw(channel):
     if channel is None:
         return False
+    if getattr(channel, "guild", None) is None:
+        return True
     try:
         value = getattr(channel, "nsfw", False)
         if callable(value):
@@ -637,14 +682,19 @@ def _panel_embed(state, lust=0, locks=None):
     e.set_footer(text=f"Preset tự chọn: {len(state.get('custom', []))}/{MAX_CUSTOM}")
     return e
 
-async def _refresh_panel(it, panel, uid, back_view=None):
-    s = await get_state(uid); locks = await preset_lock_map(uid); v = OutfitView(uid, s, back_view=back_view, locks=locks); v.message = panel
+async def _refresh_panel(it, panel, uid, back_view=None, nsfw=None):
+    if nsfw is None:
+        nsfw = _channel_nsfw(getattr(it, "channel", None))
+    await reset_nsfw_for_sfw(uid, nsfw)
+    s = await get_state(uid); locks = await preset_lock_map(uid); v = OutfitView(uid, s, back_view=back_view, locks=locks, nsfw=nsfw); v.message = panel
     await panel.edit(embed=_panel_embed(s, await db.get_lust_level(uid), locks), view=v)
 
 class OutfitSelect(discord.ui.Select):
-    def __init__(self, uid, state, locks=None):
+    def __init__(self, uid, state, locks=None, nsfw=False):
         self.uid = uid; c = resolve_state(state); opts = []; locks = locks or {}
         for k, p in PRESETS.items():
+            if p.get("nsfw") and not nsfw:
+                continue
             lock = locks.get(k) or {}
             locked = bool(lock.get("locked") or p.get("locked"))
             if locked:
@@ -660,7 +710,8 @@ class OutfitSelect(discord.ui.Select):
     async def callback(self, it):
         if not await _owner_ok(it, self.uid): return
         v = self.values[0]
-        err = (await set_preset(self.uid, v[2:]))[0] if v.startswith("p:") else await set_custom(self.uid, v[2:])
+        nsfw = getattr(self.view, "nsfw", False)
+        err = (await set_preset(self.uid, v[2:], nsfw=nsfw))[0] if v.startswith("p:") else await set_custom(self.uid, v[2:])
         if err: await it.response.send_message(err, ephemeral=True); return
         await self.view._refresh_view(it)
 
@@ -700,13 +751,14 @@ class ConfirmDeleteView(discord.ui.View):
         await it.response.edit_message(content="Đã huỷ.", embed=None, view=None)
 
 class OutfitView(discord.ui.View):
-    def __init__(self, uid, state, back_view=None, locks=None):
+    def __init__(self, uid, state, back_view=None, locks=None, nsfw=False):
         super().__init__(timeout=300 if back_view else 180)
         self.uid = uid
         self.message = None
         self.back_view = back_view
         self.locks = locks or {}
-        self.add_item(OutfitSelect(uid, state, locks=self.locks))
+        self.nsfw = nsfw
+        self.add_item(OutfitSelect(uid, state, locks=self.locks, nsfw=nsfw))
         for label, emoji, style, cb in (("Thêm","➕",discord.ButtonStyle.success,self._add),("Sửa","✏️",discord.ButtonStyle.primary,self._edit),("Xoá","🗑️",discord.ButtonStyle.danger,self._delete),("Reset","↩️",discord.ButtonStyle.secondary,self._reset),("Đóng","✖️",discord.ButtonStyle.secondary,self._close)):
             b = discord.ui.Button(label=label, emoji=emoji, style=style); b.callback = cb; self.add_item(b)
         b = discord.ui.Button(label="AI tạo", emoji="🪄", style=discord.ButtonStyle.success, row=2)
@@ -717,7 +769,8 @@ class OutfitView(discord.ui.View):
             b.callback = self._back_to_config
             self.add_item(b)
     async def _refresh_view(self, it):
-        s = await get_state(self.uid); locks = await preset_lock_map(self.uid); v = OutfitView(self.uid, s, back_view=self.back_view, locks=locks); v.message = it.message
+        await reset_nsfw_for_sfw(self.uid, self.nsfw)
+        s = await get_state(self.uid); locks = await preset_lock_map(self.uid); v = OutfitView(self.uid, s, back_view=self.back_view, locks=locks, nsfw=self.nsfw); v.message = it.message
         await it.response.edit_message(embed=_panel_embed(s, await db.get_lust_level(self.uid), locks), view=v)
     async def _back_to_config(self, it):
         if self.back_view is None: return
@@ -747,18 +800,24 @@ class OutfitView(discord.ui.View):
             await it.response.edit_message(content="Đã đóng tủ đồ.", embed=None, view=None)
 
 async def send_panel(message):
-    s = await get_state(message.author.id); locks = await preset_lock_map(message.author.id); v = OutfitView(message.author.id, s, locks=locks)
-    v.message = await message.channel.send(embed=_panel_embed(s, await db.get_lust_level(message.author.id), locks), view=v)
+    uid = message.author.id
+    nsfw = _channel_nsfw(message.channel)
+    await reset_nsfw_for_sfw(uid, nsfw)
+    s = await get_state(uid); locks = await preset_lock_map(uid); v = OutfitView(uid, s, locks=locks, nsfw=nsfw)
+    v.message = await message.channel.send(embed=_panel_embed(s, await db.get_lust_level(uid), locks), view=v)
 
 async def open_panel(interaction, uid, back_view=None):
+    nsfw = _channel_nsfw(getattr(interaction, "channel", None))
+    await reset_nsfw_for_sfw(uid, nsfw)
     s = await get_state(uid); locks = await preset_lock_map(uid)
-    v = OutfitView(uid, s, back_view=back_view, locks=locks)
+    v = OutfitView(uid, s, back_view=back_view, locks=locks, nsfw=nsfw)
     v.message = interaction.message
     await interaction.response.edit_message(embed=_panel_embed(s, await db.get_lust_level(uid), locks), view=v)
     return v
 
 async def handle(message, arg):
     arg = (arg or "").strip(); low = arg.lower(); uid = message.author.id
+    nsfw = _channel_nsfw(message.channel)
     if not arg or low in ("menu","list","panel"): await send_panel(message); return
     if low == "ai" or low.startswith("ai "):
         await start_ai_draft(message, arg[3:].strip())
@@ -767,7 +826,7 @@ async def handle(message, arg):
     if low.startswith("set "): await message.channel.send(await quick_set(uid, arg[4:])); return
     key = find_preset(arg)
     if key:
-        err, name = await set_preset(uid, key); await message.channel.send(err or f"Đã đổi sang **{name}**."); return
+        err, name = await set_preset(uid, key, nsfw=nsfw); await message.channel.send(err or f"Đã đổi sang **{name}**."); return
     item = find_custom(await get_state(uid), arg)
     if item:
         err = await set_custom(uid, item["id"]); await message.channel.send(err or f"Đã đổi sang **{item['name']}**."); return
