@@ -369,7 +369,10 @@ async def execute_tool_call(name: str, args: dict, author_id: int, channel_id: i
     if name == "increase_output_tokens":
         return "Đã tăng giới hạn output cho lượt kế tiếp."
     if name == "set_outfit":
-        return await outfits.tool_set_outfit(author_id, args, nsfw=nsfw)
+        result = await outfits.tool_set_outfit(author_id, args, nsfw=nsfw)
+        if channel_id is not None and result.startswith("Đã"):
+            await outfits.reset_scene_outfit(channel_id)
+        return result
     if name == "scene_set":
         if channel_id is None:
             return "[Không xác định được kênh để đổi scene]"
